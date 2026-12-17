@@ -1,0 +1,23 @@
+r o y g b v
+1 2 3 4 5 6
+
+r o y g b v
+0 1 2 3 4 5
+
+
+distances=matrix 2x2
+  r o y g b v
+r 6 1 2 3 4 5
+o 5 6 1 2 3 4
+y 4 5 6 1 2 3
+g 3 4 5 6 1 2
+b 2 3 4 5 6 1
+v 1 2 3 4 5 6
+
+current = r
+distance = 0
+while(char next = program.hasNextChar())
+    distance += distances[current][next]
+    current = next
+
+return distance
