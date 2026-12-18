@@ -4,10 +4,11 @@ void main(){
         .map(String::toCharArray)
         .toArray(char[][]::new);
     int squares = 0;
-    for(int i = 0; i < map.length; i++){
-        for(int j = 0; j < map[0].length; j++){
+    int n = map.length;
+    for(int i = 0; i < n; i++){
+        for(int j = 0; j < n; j++){
             if(map[i][j] == '#'){
-                for(int side = 1; i + side < map.length && j + side < map[0].length; side++){
+                for(int side = 1; i + side < n && j + side < n; side++){
                     if(map[i+side][j] == '#' && map[i][j+side] == '#' && map[i+side][j+side] == '#')
                         squares++;
                 }
@@ -16,14 +17,3 @@ void main(){
     }
     IO.println(squares);
 }
-
-
-/**
- * dado uma posição i,j árvore
- * é quadrado se:
- * i+x,j é árvore,
- * i,j+x é árvore,
- * i+x,j+x é árvore;
- *
- *
- */
