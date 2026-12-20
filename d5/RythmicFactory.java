@@ -1,8 +1,7 @@
 void main(){
     String input = IO.readln();
-    List<String> buttons = new ArrayList<>();
     List<LongUnaryOperator> operations = new ArrayList<>();
-    Set<Long> numbers = new HashSet<>();
+    List<String> buttons = new ArrayList<>();
     int i = 0;
     while(i < input.length()){
         int abre = input.indexOf('[', i);
@@ -33,6 +32,13 @@ void main(){
         };
         operations.add(op);
     });
+    IO.println(partOne(operations));
+    IO.println(partTwo(operations));
+}
+
+
+long partOne(List<LongUnaryOperator> operations){
+    Set<Long> numbers = new HashSet<>();
     for(LongUnaryOperator op1 : operations){
         long res1 = op1.applyAsLong(0L);
         numbers.add(res1);
@@ -47,6 +53,24 @@ void main(){
             }
         }
     }
-    IO.println(numbers);
-    IO.println(numbers.stream().mapToLong(Long::longValue).sum());
+    return numbers.stream().mapToLong(Long::longValue).sum();
+}
+
+
+long partTwo(List<LongUnaryOperator> operations){
+    Set<Long> visited = new HashSet<>();
+    visited.add(0L);
+
+    Queue<Long> queue = new ArrayDeque<>();
+    queue.add(0L);
+
+    while(!queue.isEmpty()){
+        long current = queue.poll();
+        for(LongUnaryOperator op : operations){
+            long next = op.applyAsLong(current);
+            if(next < 10000 && visited.add(next))
+                queue.add(next);
+        }
+    }
+    return visited.stream().mapToLong(Long::longValue).sum();
 }
