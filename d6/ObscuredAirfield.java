@@ -19,33 +19,37 @@ void main(){
 
 
 int partOne(Map<Integer, List<Integer>> map){
-    Queue<Integer> lights = new ArrayDeque<>();
-    Map<Integer, Integer> distances = new HashMap<>();
+    List<Integer> corners = new ArrayList<>();
     map.forEach((id, neighbors) -> {
-        if(neighbors.size()< 4){
-            lights.add(id);
-            distances.put(id, 0);
-        }
+        if(neighbors.size() == 2) corners.add(id);
     });
 
-    int lastLight = -1;
-    while(!lights.isEmpty()){
-        int current = lights.poll();
-        lastLight = current;
-        List<Integer> neighbors = map.get(current);
-        neighbors.forEach(neighbor -> {
+    List<Map<Integer, Integer>> cornerDists = corners.stream().map(c -> bfs(map, c)).toList();
+    for(int id : map.keySet()){
+        int d0 = cornerDists.get(0).get(id);
+        boolean isCenter = cornerDists.stream().allMatch(distMap -> distMap.get(id) == d0);
+        if(isCenter) return id;
+    }
+    return -1;
+}
+
+
+Map<Integer, Integer> bfs(Map<Integer, List<Integer>> map, int start){
+    Queue<Integer> queue = new ArrayDeque<>();
+    Map<Integer, Integer> distances = new HashMap<>();
+
+    queue.add(start);
+    distances.put(start, 0);
+
+    while(!queue.isEmpty()){
+        int current = queue.poll();
+        for(int neighbor : map.get(current)){
             if(!distances.containsKey(neighbor)){
                 distances.put(neighbor, distances.get(current) + 1);
-                lights.add(neighbor);
+                queue.add(neighbor);
             }
-        });
+        }
     }
-    int maxDist = Collections.max(distances.values());
-    List<Integer> centerCandidates = distances.entrySet().stream()
-        .filter(e -> e.getValue() == maxDist)
-        .map(Map.Entry::getKey)
-        .toList();
 
-    IO.println("Candidatos no meio: " + centerCandidates);
-    return lastLight;
+    return distances;
 }
